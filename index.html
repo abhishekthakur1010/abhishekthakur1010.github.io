@@ -32,6 +32,7 @@
     <link href="./css/home-responsive.css?v=51" rel="stylesheet" />
     <link href="./css/typography.css?v=3" rel="stylesheet" />
     <link href="./css/case-stack.css?v=6" rel="stylesheet" />
+    <link href="./css/hero-tunnel.css?v=2" rel="stylesheet" />
     <!-- FINAL: improved hero (scoped override, hero only) -->
     <style>
       :root { --f-accent:#ff2d2d; --f-good:#16a34a; --f-line:#ececec; --f-soft:#52585f; --f-dim:#8b9099; --f-ease:cubic-bezier(.22,1,.36,1); }
@@ -249,6 +250,95 @@
           </div>
         </div>
       </header>
+      <!-- EXPERIMENT: perspective tunnel hero (product fly-through → name reveal) -->
+      <section class="heroTunnel" id="heroTunnel" aria-labelledby="htNameSr">
+        <div class="htStage">
+          <div class="htLights" aria-hidden="true"></div>
+          <div class="htGrid" aria-hidden="true"></div>
+          <div class="htGlow" aria-hidden="true"></div>
+          <div class="htRing" aria-hidden="true"></div>
+          <div class="htRing htRing--outer" aria-hidden="true"></div>
+          <div class="htIntro" aria-hidden="true">
+            <p>8+ years · 12 products</p>
+            <strong>Designing for 100M+ people</strong>
+          </div>
+          <div class="htScene">
+            <ul class="htCards" aria-label="Products I have worked on">
+              <li class="htCard" style="--focus:50% 100%;--zoom:1.5">
+                <img src="./images/feature-project-02.webp" alt="JioMart app product listing screens" decoding="async" />
+                <span class="htLogo"><img src="./images/brandLogo/jiomart.svg" alt="JioMart" /></span>
+                <span class="htMeta"><span class="htTitle">JioMart</span><span class="htKind">E-commerce · Grocery</span></span>
+              </li>
+              <li class="htCard htCard--wide" style="--focus:38% 50%">
+                <img src="./images/feature-project-16.webp" alt="Swiggy Dineout restaurant discovery campaign" decoding="async" />
+                <span class="htLogo"><img src="./images/brandLogo/swiggy-dineout.svg" alt="Swiggy Dineout" /></span>
+                <span class="htMeta"><span class="htTitle">Swiggy Dineout</span><span class="htKind">Restaurant discovery</span></span>
+              </li>
+              <li class="htCard">
+                <span class="htArt" style="--a1:#1b1440;--a2:#6d4aff;--a3:#ff7a59" aria-hidden="true"><i></i><i></i></span>
+                <span class="htIllus" aria-hidden="true">Illustrative</span>
+                <span class="htLogo"><b>embibe</b></span>
+                <span class="htMeta"><span class="htTitle">Embibe</span><span class="htKind">AI-powered learning</span></span>
+              </li>
+              <li class="htCard" style="--focus:60% 100%;--zoom:1.8">
+                <img src="./images/feature-project-11.webp" alt="Netmeds pharmacy app home screen" decoding="async" />
+                <span class="htLogo"><img src="./images/brandLogo/netmeds.svg" alt="Netmeds" /></span>
+                <span class="htMeta"><span class="htTitle">Netmeds</span><span class="htKind">Digital pharmacy</span></span>
+              </li>
+              <li class="htCard htCard--wide" style="--focus:50% 50%">
+                <img src="./images/feature-project-15.webp" alt="Gourmet Passport app screens" decoding="async" />
+                <span class="htLogo"><img src="./images/brandLogo/times-internet.svg" alt="Times Internet" /></span>
+                <span class="htMeta"><span class="htTitle">Times Internet</span><span class="htKind">Digital media · Gourmet Passport</span></span>
+              </li>
+              <li class="htCard htCard--square">
+                <span class="htArt" style="--a1:#0b2340;--a2:#1e88e5;--a3:#47c1bf" aria-hidden="true"><i></i><i></i></span>
+                <span class="htIllus" aria-hidden="true">Illustrative</span>
+                <span class="htLogo"><img src="./images/brandLogo/online-tyari.svg" alt="OnlineTyari" /></span>
+                <span class="htMeta"><span class="htTitle">OnlineTyari</span><span class="htKind">Exam preparation</span></span>
+              </li>
+              <li class="htCard">
+                <span class="htArt" style="--a1:#071a4d;--a2:#0f3cc9;--a3:#4f8cff" aria-hidden="true"><i></i><i></i></span>
+                <span class="htIllus" aria-hidden="true">Illustrative</span>
+                <span class="htLogo"><img src="./images/brandLogo/jio.svg" alt="Jio" /><b>MyJio</b></span>
+                <span class="htMeta"><span class="htTitle">MyJio</span><span class="htKind">Telecom &amp; digital services</span></span>
+              </li>
+              <li class="htCard htCard--wide" style="--focus:55% 50%">
+                <img src="./images/feature-project-04.webp" alt="Delhivery last mile delivery app screens" decoding="async" />
+                <span class="htLogo"><img src="./images/brandLogo/delhivery.svg" alt="Delhivery" /></span>
+                <span class="htMeta"><span class="htTitle">Delhivery</span><span class="htKind">Logistics · Last mile</span></span>
+              </li>
+              <li class="htCard htCard--square">
+                <span class="htArt" style="--a1:#2a1a12;--a2:#c27b4b;--a3:#e9c79a" aria-hidden="true"><i></i><i></i></span>
+                <span class="htIllus" aria-hidden="true">Illustrative</span>
+                <span class="htLogo"><img src="./images/brandLogo/urban-ladder.svg" alt="Urban Ladder" /></span>
+                <span class="htMeta"><span class="htTitle">Urban Ladder</span><span class="htKind">Furniture &amp; home</span></span>
+              </li>
+              <li class="htCard" style="--focus:53.5% 35%;--zoom:1.9">
+                <img src="./images/feature-project-12.webp" alt="Jio payment experience screens" decoding="async" />
+                <span class="htLogo"><img src="./images/brandLogo/jio.svg" alt="Jio" /><b>Platforms</b></span>
+                <span class="htMeta"><span class="htTitle">Jio Platforms</span><span class="htKind">Digital ecosystem · Payments</span></span>
+              </li>
+              <li class="htCard htCard--wide">
+                <span class="htArt" style="--a1:#08262a;--a2:#10a3a3;--a3:#ff8a3d" aria-hidden="true"><i></i><i></i></span>
+                <span class="htIllus" aria-hidden="true">Illustrative</span>
+                <span class="htLogo"><img src="./images/brandLogo/trava-cation.svg" alt="Travacations" /></span>
+                <span class="htMeta"><span class="htTitle">Travacations</span><span class="htKind">Travel experiences</span></span>
+              </li>
+              <li class="htCard htCard--wide" style="--focus:50% 50%">
+                <img src="./images/hero-tunnel/delfin-cover.webp" alt="DelFin app screens for FASTag and fleet wallets" decoding="async" />
+                <span class="htLogo"><img src="./images/brandLogo/delhivery.svg" alt="Delhivery" /></span>
+                <span class="htMeta"><span class="htTitle">Delhivery Financial Services</span><span class="htKind">FASTag · Fuel · Fleet fintech</span></span>
+              </li>
+            </ul>
+            <p class="htName">
+              <span class="htSr" id="htNameSr">Abhishek Thakur</span>
+              <span class="htWord" aria-hidden="true">ABHISHEK</span>
+              <span class="htWord" aria-hidden="true">THAKUR</span>
+            </p>
+          </div>
+          <div class="htHint" aria-hidden="true"><span>Scroll</span><i></i></div>
+        </div>
+      </section>
       <section class="userSection">
         <div class="userContainer">
           <div class="userInfo">
@@ -4927,6 +5017,7 @@
       })();
     </script>
     <script src="./js/whatsapp-widget.js" defer></script>
+    <script src="./js/hero-tunnel.js?v=2"></script>
     <script>
       /* ===== Skiper16-style sticky card-stack for Featured Work ===== */
       (function () {

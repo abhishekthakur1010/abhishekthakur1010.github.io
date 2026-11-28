@@ -1,0 +1,251 @@
+/* ============================================================
+   ABOUT — Journey timeline (rail + stage)
+   Left: dashed rail with square markers, thumbnail + year.
+   Right: large photo with a caption panel overlapping its
+   bottom-right corner, and an "n / N" counter underneath.
+   ============================================================ */
+.csv2 section.journey {
+  background: var(--bg-dark);
+  color: #fff;
+  padding: 96px 0 88px;
+}
+.csv2 .journey .sec-label,
+.csv2 .journey .sec-num { color: rgba(255, 255, 255, 0.6); }
+.csv2 .journey h2.sec-title { color: #fff; }
+.csv2 .journey .jr-intro {
+  max-width: 640px;
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.csv2 .jr {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 64px;
+  align-items: start;
+}
+
+/* ---------- rail ---------- */
+.csv2 .jr-rail {
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 2px 0 24px;
+}
+.csv2 .jr-rail::before {               /* the dashed line */
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 0;
+  border-left: 1px dashed rgba(255, 255, 255, 0.32);
+}
+.csv2 .jr-stop {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: 12px 120px 1fr;
+  gap: 0 24px;
+  align-items: start;
+  width: 100%;
+  cursor: pointer;
+  color: #fff;
+}
+.csv2 .jr-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.csv2 .jr-mark {
+  width: 11px;
+  height: 11px;
+  margin-top: 2px;
+  background: #fff;
+  position: relative;
+  z-index: 1;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.csv2 .jr-thumb {
+  display: block;
+  width: 120px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #222;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.25s ease, opacity 0.25s ease;
+  opacity: 0.72;
+}
+.csv2 .jr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.csv2 .jr-year {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  justify-self: start;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.25s ease;
+}
+.csv2 .jr-stop:hover .jr-thumb { opacity: 1; }
+.csv2 .jr-stop.is-active .jr-mark { background: var(--accent); }
+.csv2 .jr-stop.is-active .jr-thumb { outline-color: #fff; opacity: 1; }
+.csv2 .jr-stop.is-active .jr-year { border-bottom-color: #fff; }
+
+/* ---------- stage ---------- */
+.csv2 .jr-stage { display: grid; }
+.csv2 .jr-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+.csv2 .jr-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease 0.15s, visibility 0s;
+}
+.csv2 .jr-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1c1c1c;
+}
+.csv2 .jr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.csv2 .jr-slide.is-active .jr-img { transform: scale(1); }
+.csv2 .jr-img.is-swapping { opacity: 0; }
+
+.csv2 .jr-cap {
+  position: relative;
+  width: 60%;
+  margin: -150px 0 0 auto;
+  background: #232323;
+  padding: 30px 34px 28px;
+  transform: translateY(14px);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+.csv2 .jr-slide.is-active .jr-cap { transform: none; }
+.csv2 .jr-era {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.csv2 .jr-cap h3 {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 10px 0 12px;
+}
+.csv2 .jr-cap p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.74);
+}
+.csv2 .jr-cap .jr-quote {
+  font-style: italic;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.csv2 .jr-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.csv2 .jr-more-btn {
+  all: unset;
+  box-sizing: border-box;
+  width: 46px;
+  height: 34px;
+  cursor: pointer;
+  opacity: 0.5;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: opacity 0.2s ease, outline-color 0.2s ease;
+}
+.csv2 .jr-more-btn img { width: 100%; height: 100%; object-fit: cover; }
+.csv2 .jr-more-btn:hover { opacity: 0.85; }
+.csv2 .jr-more-btn.is-on { opacity: 1; outline-color: #fff; }
+.csv2 .jr-more-btn:focus-visible { outline-color: var(--accent); opacity: 1; }
+
+/* ---------- counter ---------- */
+.csv2 .jr-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85);
+}
+.csv2 .jr-count b { color: #fff; }
+.csv2 .jr-nav {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.csv2 .jr-nav svg { width: 18px; height: 18px; }
+.csv2 .jr-nav:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.5); }
+.csv2 .jr-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.csv2 .jr-nav[disabled] { opacity: 0.3; cursor: default; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1000px) {
+  .csv2 .jr { grid-template-columns: 200px minmax(0, 1fr); gap: 36px; }
+  .csv2 .jr-stop { grid-template-columns: 12px 1fr; gap: 8px 18px; }
+  .csv2 .jr-thumb { width: 100%; max-width: 132px; }
+  .csv2 .jr-year { grid-column: 2; padding-top: 0; }
+  .csv2 .jr-cap { width: 78%; }
+}
+
+/* ---------- mobile: rail turns into a horizontal strip ---------- */
+@media (max-width: 760px) {
+  .csv2 section.journey { padding: 64px 0 56px; }
+  .csv2 .jr { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
+  .csv2 .jr-rail {
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+    margin: 0 -20px;
+    padding: 4px 20px 10px;
+  }
+  .csv2 .jr-rail::-webkit-scrollbar { display: none; }
+  .csv2 .jr-rail::before {
+    left: 20px;
+    right: 0;
+    top: 13px;
+    bottom: auto;
+    border-left: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.32);
+  }
+  .csv2 .jr-rail li { flex: 0 0 auto; scroll-snap-align: start; }
+  .csv2 .jr-stop { grid-template-columns: 1fr; gap: 14px; width: 112px; }
+  .csv2 .jr-mark { margin: 4px 0 0; }
+  .csv2 .jr-thumb { width: 112px; max-width: none; }
+  .csv2 .jr-year { grid-column: 1; font-size: 13px; padding: 0 0 4px; }
+  .csv2 .jr-cap { width: auto; margin: -28px 12px 0; padding: 22px 20px 20px; }
+  .csv2 .jr-cap p { font-size: 14px; }
+  .csv2 .jr-count { margin-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csv2 .jr-slide, .csv2 .jr-img, .csv2 .jr-cap { transition: none; transform: none; }
+}

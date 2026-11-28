@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis 2.0 Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Delhivery's own deck language: charcoal canvas, signal red, paper-white UI shots.
+     Layout idea: a ticket's life told as numbered chapters, each chapter = one beat of Amit's day. */
+  --ink:#0f0f10;
+  --panel:#18181a;
+  --line:#2a2a2e;
+  --paper:#f4f2ef;
+  --mute:#a3a1a6;
+  --red:#ef3a4f;
+  --amber:#f2b33d;
+  --ok:#3fbf7f;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--paper)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.prose{max-width:66ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.05;font-weight:800}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em}
+.mute{color:var(--mute)}
+.mono{font-family:var(--mono)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(15,15,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:24px;align-items:center;height:54px}
+.brand{font:900 17px/1 var(--display);letter-spacing:.06em}
+.brand b{color:var(--red)}
+.bar nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar nav a{font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.bar nav a:hover{color:var(--paper)}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,7.4vw,96px);line-height:.95;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lede{font-size:clamp(18px,2vw,22px);line-height:1.5;max-width:46ch;margin:26px 0 0;color:#d9d6d2}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:44px}
+.meta div{background:var(--ink);padding:16px 18px}
+.meta dt{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.meta dd{margin:0;font-weight:500;font-size:15px}
+.heroshot{margin-top:44px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(239,58,79,.35)}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+
+/* sections */
+section.ch{padding:96px 0 0}
+.chhead{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start;margin-bottom:36px}
+.num{font:800 15px/1 var(--mono);color:var(--red);padding-top:10px;border-top:2px solid var(--red);width:64px}
+.chhead p{margin-top:16px;color:#cfccc8;font-size:18px;max-width:62ch}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.stat b{display:block;font:900 clamp(30px,3.6vw,44px)/1 var(--display);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mute);line-height:1.45;display:block}
+.stat.red b{color:var(--red)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{margin-bottom:10px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:4px 0}
+
+/* day-in-the-life timeline */
+.ticketcard{background:var(--paper);color:#1b1b1d;border-radius:14px;padding:22px 24px;max-width:720px;font-size:15px;line-height:1.5;border-left:6px solid var(--red)}
+.ticketcard .t{font-weight:600;font-size:16px;margin-bottom:6px}
+.ticketcard .m{font:400 12.5px/1.5 var(--mono);color:#6a6870}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:86px 1fr auto;gap:18px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.steps .clock{font:500 13px/1 var(--mono);color:var(--mute)}
+.steps .tool{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:6px 8px;border-radius:6px;background:#2a2a2e;color:#d8d6d3;white-space:nowrap}
+.steps .tool.out{background:rgba(239,58,79,.16);color:#ff8c99}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.callout{margin-top:28px;padding:22px 24px;border-radius:14px;background:linear-gradient(120deg,rgba(239,58,79,.18),rgba(239,58,79,.04));border:1px solid rgba(239,58,79,.35);font-size:18px;max-width:780px}
+
+/* gap */
+.gap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gap .card .tag{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;display:block}
+.bars{display:grid;gap:10px;margin-top:16px}
+.bars div{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font-size:14px;color:#cfccc8}
+.bars i{display:block;height:10px;border-radius:5px;background:#3a3a40}
+.bars i b{display:block;height:100%;border-radius:5px;background:var(--ok)}
+.bars i b.r{background:var(--red)}
+
+/* research */
+.photo{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.qs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.qs span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:#dcd9d5}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.methods .card b{font:800 26px/1 var(--display);color:var(--red);display:block;margin-bottom:8px}
+
+/* quote */
+.chhead p.quote,.quote{font:800 clamp(28px,4vw,46px)/1.12 var(--display);max-width:22ch;margin:0}
+.quote em{font-style:normal;color:var(--red)}
+.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.needs .card{border-top:3px solid var(--red)}
+.needs .card .k{font:500 12px/1 var(--mono);color:var(--mute);margin-bottom:12px;display:block}
+
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.prin .card{padding:18px}
+.prin .card h3{font-size:17px}
+.prin .card p{font-size:14px;color:var(--mute);margin:8px 0 0}
+
+/* annotated shot */
+.anno{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:800 14px/30px var(--display);text-align:center;box-shadow:0 0 0 6px rgba(239,58,79,.25)}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;counter-reset:l}
+.legend div{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:15px;color:#d6d3cf}
+.legend div::before{counter-increment:l;content:counter(l);width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:800 13px/26px var(--display);text-align:center}
+.legend b{color:var(--paper);display:block}
+
+/* before/after */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+td:first-child{color:var(--mute);width:22%}
+td.after{color:var(--paper)}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+
+/* canvases */
+.canvas{background:#e9e7e3;border-radius:18px;padding:22px;color:#1b1b1d;font-size:13px;border:1px solid var(--line)}
+.canvas .lbl{display:flex;justify-content:space-between;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#77747b;margin-bottom:14px}
+.ui{background:#fff;border-radius:12px;box-shadow:0 1px 0 #d9d6d1,0 18px 40px -24px rgba(0,0,0,.35);overflow:hidden}
+.ui-top{display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid #ecebe8}
+.ui-top .logo{font:900 14px/1 var(--display);letter-spacing:.04em}
+.ui-top .crumb{color:#6d6a72;font-size:12px}
+.ui-top .srch{margin-left:auto;border:1px solid #dddad5;border-radius:8px;padding:6px 10px;color:#9a979e;font-size:12px;min-width:160px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid #ecebe8}
+.chip{border:1px solid #dddad5;border-radius:999px;padding:5px 11px;font-size:12px;color:#3b3a3f;background:#fff}
+.chip.on{background:#1b1b1d;color:#fff;border-color:#1b1b1d}
+.row{display:grid;grid-template-columns:28px 1.7fr 1fr .9fr .8fr;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #f0efec}
+.row.h{font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a878e;padding-top:10px;padding-bottom:10px}
+.av{width:26px;height:26px;border-radius:50%;background:#ddd9d3;font:600 10px/26px var(--body);text-align:center;color:#555}
+.row .tt{font-weight:600;font-size:13px;line-height:1.3}
+.row .tt small{display:block;font-weight:400;color:#7d7a81;font-size:11.5px;font-family:var(--mono)}
+.sla{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.sla.r{background:#fde4e7;color:#c3142d}
+.sla.a{background:#fdf0d6;color:#8a5a00}
+.sla.g{background:#e1f4ea;color:#17703f}
+.pill{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11.5px;background:#f1efec;color:#4a484e}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
+.tile{border:1px solid #ecebe8;border-radius:10px;padding:14px}
+.tile .k{font-size:11.5px;color:#7d7a81;margin-bottom:6px}
+.tile .v{font:800 26px/1 var(--display);font-variant-numeric:tabular-nums}
+.tile .v.r{color:#c3142d}.tile .v.a{color:#a86d00}
+.tile .s{font-size:11.5px;color:#7d7a81;margin-top:6px}
+.dash2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;padding:0 16px 16px}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 8px}
+.ageing{display:grid;gap:8px;margin-top:6px}
+.ageing div{display:grid;grid-template-columns:56px 1fr 40px;gap:10px;align-items:center;font-size:12px}
+.ageing i{display:block;height:8px;border-radius:4px;background:#ecebe8}
+.ageing i b{display:block;height:100%;border-radius:4px;background:#1b1b1d}
+.ageing i b.r{background:#e2364b}
+.aipanel{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;padding:16px}
+.thread{display:grid;gap:10px}
+.msg{border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.45;background:#f4f3f0}
+.msg.note{background:#fff6dc;border:1px solid #f4e2a9}
+.msg.ops{background:#eef1fb}
+.msg small{display:block;font-family:var(--mono);font-size:10.5px;color:#7d7a81;margin-bottom:4px}
+.ai{border:1px solid #e9d8fb;background:linear-gradient(180deg,#faf5ff,#fff);border-radius:12px;padding:14px}
+.ai .h{display:flex;align-items:center;gap:8px;font-weight:600;color:#6d28d9;font-size:13px;margin-bottom:10px}
+.ai ul{margin:0 0 12px;padding-left:16px;font-size:12.5px;line-height:1.5}
+.act{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #ecebe8;border-radius:9px;padding:9px 11px;margin-top:8px;font-size:12.5px;background:#fff}
+.act button{font:600 11.5px/1 var(--body);border:0;border-radius:7px;padding:7px 10px;background:#1b1b1d;color:#fff;cursor:pointer;white-space:nowrap}
+.act button.ghost{background:#f1efec;color:#1b1b1d}
+.act .why{display:block;color:#7d7a81;font-size:11px;margin-top:2px}
+.canvasgrid{display:grid;gap:28px}
+.cnote{font-size:13px;color:var(--mute);margin-top:10px}
+
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+footer{padding:96px 0 64px;color:var(--mute);font-size:14px}
+footer .end{font:900 clamp(34px,5vw,64px)/1 var(--display);color:var(--paper);margin-bottom:22px}
+footer .end b{color:var(--red)}
+
+
+
+html,body{height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:#070708}
+.stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--ink);padding:96px 120px 110px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+.slide h2{font-size:72px;line-height:1.02;max-width:20ch}
+.slide .sub{font-size:26px;line-height:1.45;color:#cfccc8;max-width:58ch;margin-top:24px}
+.slide .eyebrow{font-size:16px;margin-bottom:26px}
+.sfoot{position:absolute;left:120px;right:120px;bottom:40px;display:flex;justify-content:space-between;font:500 15px/1 var(--mono);color:var(--mute);letter-spacing:.06em}
+.sfoot b{color:var(--red);font-weight:500}
+.grow{flex:1;min-height:0;margin-top:44px}
+.slide .stats .stat{padding:34px}.slide .stats .stat b{font-size:76px}.slide .stats .stat span{font-size:20px}
+.slide .card{padding:32px}.slide .card h3{font-size:32px}.slide .card p,.slide .card li{font-size:24px;line-height:1.5}
+.slide .steps li{font-size:22px;padding:20px 0;grid-template-columns:110px 1fr auto}.slide .steps .clock{font-size:17px}.slide .steps .tool{font-size:14px}
+.slide .quote{font-size:96px;max-width:18ch}
+.slide .legend div{font-size:21px;line-height:1.4}.slide .legend b{font-size:22px}
+.slide table{font-size:21px}.slide th{font-size:14px}
+.slide .canvas{font-size:15px;transform-origin:top left}
+.cover h1{font-size:140px;line-height:.92;font-weight:900;max-width:13ch}
+.cover h1 em{font-style:normal;color:var(--red)}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.imgfit{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.imgfit img{width:100%;height:100%;object-fit:cover}
+.nav{position:fixed;right:18px;top:14px;opacity:.6;display:flex;gap:8px;z-index:5}
+.nav button{background:#1c1c1f;color:#eee;border:1px solid #333;border-radius:8px;padding:8px 12px;font:500 13px var(--mono);cursor:pointer}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--red);transition:width .2s;z-index:5}
+@media print{html,body{overflow:visible;height:auto}.nav,.prog{display:none}.stage{position:static;transform:none!important}.slide{position:relative;display:flex;page-break-after:always;height:1080px}}
+@page{size:1920px 1080px;margin:0}
+</style></head>
+<body><div class="prog"></div><div class="stage">
+<section class="slide cover"><div class="eyebrow">Case study · Delhivery CX platform · Sept to Oct 2025</div>
+<h1>Every ticket <em>is a conversation</em> waiting for its next action.</h1>
+<p class="sub">Redesigning the Jarvis Ticket Detail Page so that a new agent can resolve a ticket as confidently as a five-year veteran.</p>
+<p class="sub" style="font-size:20px;color:var(--mute);margin-top:auto">Abhishek Thakur · Product Designer, Central Design Team</p><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>01 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">01 · Context</div><h2>Jarvis is where Delhivery talks to itself and to its customers.</h2>
+<div class="grow"><div class="stats">
+<div class="stat red"><b>~50K</b><span>tickets a day, internal and external</span></div>
+<div class="stat"><b>~1.3K</b><span>active agents across teams</span></div>
+<div class="stat"><b>10+</b><span>teams: CS, Security, Finance, Claims, Cross-Border, PSI, CCTV</span></div>
+<div class="stat"><b>~$6.7K</b><span>a month in licences saved by retiring Freshdesk and Rezo</span></div></div>
+<div class="callout" style="font-size:24px;max-width:none;margin-top:36px"><b>Why the TDP.</b> Agents spend most of their day inside the Ticket Detail Page. At this volume, seconds saved per ticket add up to hours of SLA every day.</div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>02 / 16</span></div></section>
+<section class="slide "><div class="split2" style="flex:1">
+<div><div class="eyebrow">02 · The problem</div><h2 style="font-size:64px">Meet Amit. A ticket just landed, and the SLA clock is already running.</h2>
+<div class="ticketcard" style="margin-top:40px;font-size:19px"><div class="t" style="font-size:21px">Reattempt or delay in delivery</div><div class="m" style="font-size:15px">KAM (Client) · Tata Steel · MAWB 62374848243499</div><p style="margin:12px 0 0">"THE ORDER IS DELAYED. THE CUSTOMER IS AVAILABLE. PLEASE DELIVER IT AS SOON AS POSSIBLE."</p></div></div>
+<div><div class="imgfit"><img src="img/mood.webp" alt="Illustration of an overwhelmed CS agent surrounded by tools."></div><p class="cap" style="font-size:15px">Illustration</p></div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>03 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">02 · The old journey</div><h2>Five tools and seven minutes before anyone gets a reply.</h2><div class="grow"><ol class="steps">
+      <li><span class="clock">00:00</span><span>Opens the ticket. The thread reads like an email chain from the oldest message first, so the latest update is at the bottom.</span><span class="tool">Jarvis</span></li>
+      <li><span class="clock">01:30</span><span>Can't see the shipment status, so he opens the MAWB link in HQ to find where the parcel actually is.</span><span class="tool out">HQ portal</span></li>
+      <li><span class="clock">03:10</span><span>The parcel was found short at the Bengaluru DC. He needs the right Ops and Security contacts, so he opens the Escalation Matrix.</span><span class="tool out">Escalation Matrix</span></li>
+      <li><span class="clock">05:40</span><span>Copies the email IDs, cleans them up in Excel and pastes them back into a private note. Private notes cap out at 30 email IDs.</span><span class="tool out">Excel</span></li>
+      <li><span class="clock">07:00</span><span>Goes back to Jarvis to work out when the next response is due. That date is buried under the fold.</span><span class="tool">Jarvis</span></li>
+    </ol></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>04 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">02 · The real problem</div><h2>Tenure was doing the work the interface should do.</h2>
+<div class="grow"><div class="two">
+<div class="card"><h3>Veterans</h3><p class="mute">Productive because they had memorised where everything hides: which HQ screen, which contact, which date.</p></div>
+<div class="card"><h3>New joiners</h3><p class="mute">Couldn't find the right information. No clear next action, no visible escalation button, SLA dates hidden. Tickets bounced instead of closing in one go.</p></div></div>
+<div class="callout" style="font-size:26px;max-width:none;margin-top:36px">Hidden actions became missed SLAs.</div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>05 / 16</span></div></section>
+<section class="slide "><div class="split2" style="flex:1;align-items:start">
+<div><div class="eyebrow">03 · Research</div><h2 style="font-size:60px">We sat with the people racing the SLA clock.</h2>
+<div class="qs" style="margin-top:36px"><span>What's broken today?</span><span>What takes the longest?</span><span>What creates frustration?</span><span>Which actions do you repeat 10 to 20 times a day?</span></div>
+<div style="display:grid;gap:14px;margin-top:36px;font-size:21px;color:#cfccc8"><div><b style="color:var(--red)">Interviews</b> with CS agents, supervisors and Ops</div><div><b style="color:var(--red)">Heuristic audit</b> with about 60 findings</div><div><b style="color:var(--red)">Benchmarks</b> of Freshdesk, HelpScout, Zendesk and Intercom</div></div></div>
+<div><div class="imgfit"><img src="img/interview.webp" alt="Video-call grid from the CS and Ops interview sessions."></div><p class="cap" style="font-size:15px">Interview sessions with CS and Ops teams</p></div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>06 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">04 · Insight</div><p class="quote">Agents aren't trying to analyse. <em>They're trying to fix.</em></p>
+<div class="needs" style="margin-top:auto"><div class="card"><span class="k">NEED 1</span><h3>"Tell me what happened."</h3><p class="mute">Context, P0 facts and a summary at a glance.</p></div>
+<div class="card"><span class="k">NEED 2</span><h3>"Tell me what to do next."</h3><p class="mute">SLA timers and the next action without scrolling.</p></div>
+<div class="card"><span class="k">NEED 3</span><h3>"Let me do it in one click."</h3><p class="mute">Reply, note, forward and escalate in place.</p></div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>07 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">04 · North star</div><h2>Principles we designed by.</h2><div class="grow"><div class="prin">
+<div class="card"><h3>Conversation first</h3><p>A chat-style thread replaces the email chain.</p></div>
+<div class="card"><h3>P0 at a glance</h3><p>Category, client, source and AWB in one stripe.</p></div>
+<div class="card"><h3>Act in context</h3><p>Actions and details side by side.</p></div>
+<div class="card"><h3>System-led escalation</h3><p>The system knows who to escalate to.</p></div>
+<div class="card"><h3>AI assists, agent decides</h3><p>Summaries and nudges, never autopilot.</p></div></div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>08 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">05 · TDP 2.0</div><h2 style="font-size:56px">One screen that answers "what's next".</h2>
+<div class="grow" style="margin-top:28px;display:grid;grid-template-columns:1240px 1fr;gap:44px;align-items:start">
+<div class="anno"><img src="img/tdp.webp" width="1440" height="860" alt="Annotated TDP 2.0 screen.">
+<span class="pin" style="left:11%;top:44%">1</span><span class="pin" style="left:62%;top:20%">2</span><span class="pin" style="left:83.5%;top:18.6%">3</span><span class="pin" style="left:76%;top:52%">4</span><span class="pin" style="left:59%;top:74%">5</span><span class="pin" style="left:93%;top:44%">6</span></div>
+<div class="legend" style="grid-template-columns:1fr;margin-top:0;gap:18px">
+<div><span><b>Queue-aware list</b>Live SLA chips on the next tickets.</span></div>
+<div><span><b>Parent ticket stripe</b>Category, client, source and MAWB on one line.</span></div>
+<div><span><b>AI Summary</b>The gist and current blocker of a long thread.</span></div>
+<div><span><b>Conversation thread</b>Replies, notes and Ops messages colour-coded.</span></div>
+<div><span><b>Sticky respond bar</b>Escalate to Ops pre-fills facility and TL/ATL contacts.</span></div>
+<div><span><b>Properties panel</b>Status, team and category with one Update.</span></div>
+</div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>09 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">05 · Conversation first</div><div class="grow" style="margin-top:0;display:flex;align-items:center"><div class="imgfit" style="width:100%"><img src="img/feat3.webp" alt="Feature 3, Conversational Chat slide."></div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>10 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">05 · Before and after</div><h2 style="font-size:60px">From five tools to one workspace.</h2><div class="grow"><div class="tablewrap">
+      <table>
+        <thead><tr><th>Moment</th><th>Before</th><th>TDP 2.0</th></tr></thead>
+        <tbody>
+          <tr><td>Finding what's next</td><td>Back to the listing, filter, open the next ticket</td><td class="after">The queue stays docked beside the ticket, sorted by SLA</td></tr>
+          <tr><td>Understanding the ticket</td><td>Read the email chain from the top</td><td class="after">Read the P0 stripe, then the AI summary, then the latest message</td></tr>
+          <tr><td>Checking the shipment</td><td>Open HQ in another tab</td><td class="after">MAWB link and shipment facts in context</td></tr>
+          <tr><td>Escalating</td><td>Escalation Matrix, then Excel, then paste into a note</td><td class="after">Escalate to Ops with the facility and contact level filled in</td></tr>
+          <tr><td>Knowing the deadline</td><td>Next-response date hidden below the fold</td><td class="after">SLA chips on every ticket in the queue</td></tr>
+          <tr><td>Updating the ticket</td><td>Scattered property fields</td><td class="after">One properties panel and one Update button</td></tr>
+        </tbody>
+      </table>
+    </div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>11 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">06 · AI layer</div><h2 style="font-size:60px">Then we let the system do the remembering.</h2><div class="grow" style="margin-top:32px"><div class="scalebox"><div class="canvas">
+      <div class="lbl"><span>Canvas · AI resolution actions</span><span>Concept from the TDP 2.0 direction</span></div>
+      <div class="ui">
+        <div class="ui-top"><span class="logo">JARVIS</span><span class="crumb">Home › All Tickets › J1762162559457351</span><span class="srch">Search using ticket ID</span></div>
+        <div class="aipanel">
+          <div class="thread">
+            <div class="msg"><small>Ramesh Kumar · KAM, on behalf of Tata Steel · Aug 25</small>THE ORDER IS DELAYED. THE CUSTOMER IS AVAILABLE. PLEASE DELIVER IT AS SOON AS POSSIBLE. Order ID 7300610253142</div>
+            <div class="msg note"><small>Private note · Melika Govekar · Sept 04</small>@Bangalore_Hoskote_GW team and @Security team: AWB 73006012351322 has been found short at Bengaluru, Arahara DC. Kindly investigate.</div>
+            <div class="msg ops"><small>Shalin JK · Service Center Ops · Sept 09</small>Please share the bagging footage from our end.</div>
+            <div class="msg ops"><small>Ops · Sept 22 · Notified 6 people</small>The shipment is marked as lost. Please proceed with the claim.</div>
+          </div>
+          <div class="ai">
+            <div class="h"><span aria-hidden="true">✦</span> AI Summary</div>
+            <ul>
+              <li>Client escalation for a delayed delivery. The shipment was found short at Bengaluru, Arahara DC.</li>
+              <li>Security asked for bagging footage. Ops has since marked it as lost.</li>
+              <li><b>Blocker:</b> the claim hasn't been started and the client hasn't been told.</li>
+            </ul>
+            <div style="font-weight:600;font-size:12.5px;margin-top:4px">Suggested next actions</div>
+            <div class="act"><span>Start a lost-shipment claim<span class="why">Ops marked the AWB as lost on Sept 22</span></span><button type="button">Start claim</button></div>
+            <div class="act"><span>Send the client an update<span class="why">Draft ready · Next response due in 2h</span></span><button type="button" class="ghost">Review draft</button></div>
+            <div class="act"><span>Escalate to L2: Hoskote GW Security<span class="why">Contacts come from the Ops matrix</span></span><button type="button" class="ghost">Escalate</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>12 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">07 · Impact</div><h2>What changed on the floor.</h2><div class="grow"><div class="two">
+<div class="card"><h3>What worked</h3><ul class="mute"><li>One workspace instead of three tools for the common path</li><li>Escalation became an action, not a research task</li><li>New agents had a visible next step on every ticket</li><li>Freshdesk and Rezo retired: about $6.7K a month saved</li></ul></div>
+<div class="card"><h3>Post-launch shadowing: fix next</h3><ul class="mute"><li>Bigger reply box for long responses</li><li>More prominent next-response and closure dates</li><li>Shipment facts as bullets, not prose</li><li>Reassignment notifications from secondary teams</li></ul></div></div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>13 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">08 · Beyond the TDP</div><h2 style="font-size:56px">The queue that feeds the ticket.</h2><div class="grow" style="margin-top:32px"><div class="scalebox"><div class="canvas">
+          <div class="lbl"><span>Canvas · Ticket Listing Page</span><span>Queue sorted by SLA risk</span></div>
+          <div class="ui">
+            <div class="ui-top"><span class="logo">JARVIS</span><span class="crumb">Home › All Tickets</span><span class="srch">Search using ticket ID</span></div>
+            <div class="chips">
+              <span class="chip on">My open tickets · 42</span><span class="chip">Response required</span><span class="chip">COD</span><span class="chip">Prepaid</span><span class="chip">Consignee</span><span class="chip">Client B2B</span><span class="chip">Advanced filters</span>
+            </div>
+            <div class="row h"><span></span><span>Ticket</span><span>SLA</span><span>Team</span><span>Ageing</span></div>
+            <div class="row"><span class="av">KA</span><span class="tt">Reattempt or delay in delivery<small>KAM (Client) · Tata Steel</small></span><span><span class="sla r">First response in 2h</span></span><span class="pill">Ops Support</span><span class="mono">46h</span></div>
+            <div class="row"><span class="av">CO</span><span class="tt">Package not received<small>Consignee · Prepaid</small></span><span><span class="sla r">First response in 3h</span></span><span class="pill">CS</span><span class="mono">31h</span></div>
+            <div class="row"><span class="av">CL</span><span class="tt">Ticket reason explanation<small>Client · COD</small></span><span><span class="sla a">Resolution in 4h</span></span><span class="pill">CS</span><span class="mono">22h</span></div>
+            <div class="row"><span class="av">OP</span><span class="tt">Delivery reschedule needed<small>Ops · Internal</small></span><span><span class="sla a">First response in 5h</span></span><span class="pill">Last mile</span><span class="mono">9h</span></div>
+            <div class="row"><span class="av">SY</span><span class="tt">Weight discrepancy dispute<small>System · Client B2B</small></span><span><span class="sla g">First response in 1d</span></span><span class="pill">Finance</span><span class="mono">4h</span></div>
+          </div>
+        </div>
+</div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>14 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">08 · Beyond the TDP</div><h2 style="font-size:56px">Seeing risk before it becomes a breach.</h2><div class="grow" style="margin-top:32px"><div class="scalebox"><div class="canvas">
+          <div class="lbl"><span>Canvas · Manager and supervisor dashboard</span><span>Today · All categories</span></div>
+          <div class="ui">
+            <div class="ui-top"><span class="logo">JARVIS</span><span class="crumb">My Dashboard › S1 Dashboard</span><span class="srch">View: Director</span></div>
+            <div class="dash">
+              <div class="tile"><div class="k">SLA breached</div><div class="v r">140</div><div class="s">Response and closure</div></div>
+              <div class="tile"><div class="k">Breaching in 6h</div><div class="v a">170</div><div class="s">Act now to prevent</div></div>
+              <div class="tile"><div class="k">Open tickets</div><div class="v">880</div><div class="s">Last 7 days</div></div>
+              <div class="tile"><div class="k">Avg resolution time</div><div class="v">14h</div><div class="s">Last 7 days</div></div>
+            </div>
+            <div class="dash2">
+              <div class="tile">
+                <div class="k">Ticket ageing by creation</div>
+                <div class="ageing">
+                  <div><span>&lt;24h</span><i><b style="width:78%"></b></i><span class="mono">410</span></div>
+                  <div><span>24–48h</span><i><b style="width:46%"></b></i><span class="mono">240</span></div>
+                  <div><span>48–72h</span><i><b class="r" style="width:30%"></b></i><span class="mono">150</span></div>
+                  <div><span>5d+</span><i><b class="r" style="width:16%"></b></i><span class="mono">80</span></div>
+                </div>
+              </div>
+              <div class="tile">
+                <div class="k">Resolved by</div>
+                <div class="split"><span style="width:38%;background:#7c3aed"></span><span style="width:62%;background:#1b1b1d"></span></div>
+                <div class="s"><b style="color:#7c3aed">AI 38%</b> · Agents 62%</div>
+                <div class="k" style="margin-top:14px">Team dependencies</div>
+                <div class="s">CS 110 · Ops 100 · Secondary team 70</div>
+              </div>
+            </div>
+          </div>
+        </div>
+</div><p class="cnote" style="font-size:16px">Sample values from the design file.</p></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>15 / 16</span></div></section>
+<section class="slide "><div class="eyebrow">09 · Learnings</div><h2>What I'd tell the next team.</h2><div class="grow"><div class="learn">
+<div class="card"><h3>Design for the new joiner</h3><p class="mute">The real test was whether someone in their first week could close a ticket in one go.</p></div>
+<div class="card"><h3>Remove tools, not just clicks</h3><p class="mute">Most lost time was between screens. Bringing context in beat any layout change.</p></div>
+<div class="card"><h3>Ship, then shadow</h3><p class="mute">Going back to agents' desks after launch gave us the sharpest backlog.</p></div></div>
+<div class="end" style="font:900 88px/1 var(--display);margin-top:64px">From navigation to <b style="color:var(--red)">resolution.</b></div></div><div class="sfoot"><span>JARVIS <b>2.0</b> · Central Design Team, Delhivery</span><span>16 / 16</span></div></section>
+</div>
+<div class="nav"><button type="button" id="prev" aria-label="Previous slide">←</button><button type="button" id="next" aria-label="Next slide">→</button></div>
+<script>
+const st=document.querySelector('.stage'),ss=[...document.querySelectorAll('.slide')],pg=document.querySelector('.prog');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`;}
+function fitBoxes(){document.querySelectorAll('.slide.on .scalebox').forEach(b=>{const c=b.firstElementChild;c.style.transform='';const p=b.parentElement;const avail=p.clientHeight-(p.querySelector('.cnote')?40:0);const k=Math.min(1.35,avail/c.scrollHeight,b.clientWidth/c.scrollWidth);c.style.transform=`scale(${k})`;c.style.width=(100/k)+'%';});}
+function go(n){i=Math.max(0,Math.min(ss.length-1,n));ss.forEach((s,j)=>s.classList.toggle('on',j===i));pg.style.width=((i+1)/ss.length*100)+'%';try{history.replaceState(null,'','#s'+(i+1))}catch(e){};fitBoxes();}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}if(e.key==='Home')go(0);if(e.key==='End')go(ss.length-1)});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+addEventListener('resize',()=>{fit();});fit();
+const h=parseInt((location.hash.match(/s(\d+)/)||[])[1]||1);go(h-1);
+</script></body></html>

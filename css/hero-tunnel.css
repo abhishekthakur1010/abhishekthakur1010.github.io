@@ -1,0 +1,234 @@
+/* ===== EXPERIMENT: perspective tunnel hero =====
+   Product cards fly toward the camera through a golden-angle tunnel, then the
+   letters of the name converge from depth and the "lights come on" into the
+   existing light hero. Scoped to .heroTunnel only.
+   Without JS or with reduced motion it renders as a static name + card grid. */
+
+.heroTunnel {
+  --ht-bg: #05070d;
+  --ht-dim: rgba(255, 255, 255, 0.5);
+  --ht-ease: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+}
+
+.htSr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- product card ---------- */
+.htCard {
+  --w: 230px;
+  width: var(--w);
+  aspect-ratio: 4 / 5;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #11141c;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  list-style: none;
+}
+.htCard--wide { aspect-ratio: 16 / 10; --w: 330px; }
+.htCard--square { aspect-ratio: 1 / 1; --w: 250px; }
+
+.htCard > img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--focus, 50% 50%);
+  /* portrait cards zoom into the app screens, below the cover's headline */
+  transform: scale(var(--zoom, 1)); transform-origin: var(--focus, 50% 50%);
+  display: block;
+}
+/* cinematic light: soft top sheen + bottom shade for the caption */
+.htCard::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 22%),
+    linear-gradient(0deg, rgba(3,5,10,0.92) 0%, rgba(3,5,10,0.35) 34%, rgba(3,5,10,0) 58%);
+}
+.htMeta {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 14px 16px 15px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.htTitle { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: #fff; line-height: 1.2; }
+.htKind {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.htLogo {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  height: 28px; padding: 0 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.htLogo img { height: 20px; width: auto; display: block; }
+.htLogo b { font-size: 12px; font-weight: 700; letter-spacing: -0.02em; color: #222; }
+
+/* illustrative cards (no verified screenshot in the repo yet) */
+.htArt { position: absolute; inset: 0; overflow: hidden; background: var(--a1); }
+.htArt::before, .htArt::after { content: ""; position: absolute; border-radius: 50%; }
+.htArt::before {
+  width: 120%; aspect-ratio: 1; left: -40%; top: -55%;
+  background: radial-gradient(circle at 60% 60%, var(--a2), transparent 62%);
+}
+.htArt::after {
+  width: 90%; aspect-ratio: 1; right: -35%; bottom: -10%;
+  background: radial-gradient(circle at 40% 40%, var(--a3), transparent 64%);
+}
+.htArt i {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  width: 46%; aspect-ratio: 1; border-radius: 28%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.htArt i + i { width: 30%; top: 30%; left: 66%; border-radius: 50%; opacity: 0.7; }
+.htIllus {
+  position: absolute; top: 15px; right: 12px; z-index: 2;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- static (default / reduced motion / no JS) ---------- */
+.htStage {
+  background: var(--ht-bg);
+  color: #fff;
+  padding: 72px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 40px;
+}
+.htScene { display: contents; }
+.htGrid, .htGlow, .htRing, .htHint, .htIntro, .htLights { display: none; }
+.htCards {
+  margin: 0; padding: 0; order: 2;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px;
+  max-width: 1120px;
+}
+.htCards .htCard { --w: 160px; }
+.htCards .htCard--wide { --w: 240px; }
+.htCards .htCard--square { --w: 180px; }
+
+.htName {
+  order: 1; margin: 0; text-align: center;
+  font-weight: 800; font-size: clamp(40px, 8.2vw, 136px); line-height: 0.95;
+  letter-spacing: -0.015em; color: #fff;
+}
+.htWord { display: inline-block; white-space: nowrap; }
+.htChar { display: inline-block; }
+
+/* ---------- live (scroll-driven) ---------- */
+.heroTunnel.htLive {
+  height: 300vh;
+  /* tuck the stage under the in-flow header so the tunnel fills the first screen */
+  margin-top: calc(var(--ht-head, 0px) * -1);
+}
+.topSection > header { position: relative; z-index: 5; }
+
+.htLive .htStage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  padding: 0; gap: 0; display: block;
+  overflow: hidden;
+  background: transparent;
+  perspective: 1200px; perspective-origin: 50% 50%;
+}
+/* the dark room; JS lowers its opacity at the end so the light hero takes over */
+.htLive .htLights { display: block; position: absolute; inset: 0; background: var(--ht-bg); }
+.htLive .htGrid {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(140, 150, 255, 0.3) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 55%, transparent 100%);
+  opacity: 0.55;
+}
+.htLive .htGlow {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 62%);
+}
+.htLive .htRing {
+  display: block; position: absolute; left: 50%; top: 50%; pointer-events: none;
+  width: 48vmin; height: 48vmin; margin: -24vmin 0 0 -24vmin; border-radius: 50%;
+  border: 1px solid rgba(129, 140, 248, 0.16);
+}
+.htLive .htRing--outer {
+  width: 76vmin; height: 76vmin; margin: -38vmin 0 0 -38vmin;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.htLive .htScene { display: block; position: absolute; inset: 0; transform-style: preserve-3d; }
+.htLive .htCards { display: block; position: absolute; inset: 0; max-width: none; transform-style: preserve-3d; }
+.htLive .htCards .htCard {
+  --w: clamp(180px, 17vw, 260px);
+  position: absolute; left: 50%; top: 50%;
+  opacity: 0; visibility: hidden;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.htLive .htCards .htCard--wide { --w: clamp(250px, 24vw, 370px); }
+.htLive .htCards .htCard--square { --w: clamp(190px, 18vw, 270px); }
+
+.htLive .htIntro {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  text-align: center; pointer-events: none; width: min(560px, 88vw);
+}
+.htIntro p {
+  margin: 0; font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: #a5b4fc;
+}
+.htIntro strong {
+  font-size: clamp(30px, 4.4vw, 58px); font-weight: 700; line-height: 1.02;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #fff 0%, #fff 45%, rgba(255,255,255,0.45) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.htLive .htName {
+  position: absolute; left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  padding: 0 16px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  color: var(--ht-name, #fff);
+}
+.htLive .htWord { transform-style: preserve-3d; }
+.htLive .htChar { opacity: 0; will-change: transform, opacity; }
+
+.htLive .htHint {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10px;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--ht-dim);
+}
+.htHint i {
+  display: block; width: 1px; height: 28px;
+  background: linear-gradient(to bottom, #818cf8, transparent);
+  transform-origin: top; animation: htCue 1.8s var(--ht-ease) infinite;
+}
+@keyframes htCue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+@media (max-width: 767px) {
+  .heroTunnel.htLive { height: 260vh; }
+  .htLive .htStage { perspective: 900px; }
+  .htLive .htCards .htCard { --w: min(38vw, 160px); }
+  .htLive .htCards .htCard--wide { --w: min(56vw, 220px); }
+  .htLive .htCards .htCard--square { --w: min(42vw, 170px); }
+  .htCard { border-radius: 14px; }
+  .htMeta { padding: 10px 11px 11px; }
+  .htTitle { font-size: 12.5px; }
+  .htKind { font-size: 8.5px; letter-spacing: 0.12em; }
+  .htLogo { top: 8px; left: 8px; height: 22px; padding: 0 8px; }
+  .htLogo img { height: 15px; }
+  .htLogo b { font-size: 10px; }
+  .htIllus { top: 11px; right: 9px; font-size: 7.5px; }
+  .htName { font-size: min(14vw, 64px); }
+  .htLive .htName { line-height: 1.02; }
+  .htCards .htCard { --w: 42vw; }
+  .htCards .htCard--wide { --w: 88vw; }
+  .htCards .htCard--square { --w: 42vw; }
+}

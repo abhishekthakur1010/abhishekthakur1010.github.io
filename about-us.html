@@ -12,6 +12,7 @@
       rel="stylesheet"
     />
     <link href="./css/case-study-v2.css?v=42" rel="stylesheet" />
+    <link href="./css/about-journey.css?v=1" rel="stylesheet" />
   </head>
 
   <body class="csv2 about">
@@ -76,95 +77,157 @@
       </div>
     </header>
 
-    <!-- The journey -->
-    <section class="block">
+    <!-- The journey — rail + stage timeline -->
+    <section class="block journey" id="journey">
       <div class="wrap">
         <div class="sec-head">
           <span class="sec-num">·</span>
           <span class="sec-label">The journey</span>
         </div>
         <h2 class="sec-title">From curiosity to leading with intent.</h2>
+        <p class="jr-intro">
+          Five chapters, from studying gadgets I couldn't afford to leading
+          product design at Delhivery. Each one left me with something I still
+          design with today.
+        </p>
 
-        <div class="timeline" style="margin-top:44px">
-          <div class="tl-item">
-            <div class="tl-copy">
-              <div class="tl-era">Before 2012 · Seeds of Curiosity</div>
-              <h3>Learning to pay attention</h3>
-              <div class="tl-quote">"You really experience things when you take them slow. Even tech, when rare, felt magical."</div>
-              <p>Life felt slower and simpler. With limited access to tech, I became deeply observant — curious about things I couldn't afford but always tried to understand. That habit of paying attention still shapes how I solve problems.</p>
-            </div>
-            <div class="tl-gallery">
-              <img src="./images/about/curiosity/curiosity-01.png" alt="Early curiosity" loading="lazy" />
-              <img src="./images/about/curiosity/curiosity-02.png" alt="Early curiosity" loading="lazy" />
-              <img src="./images/about/curiosity/curiosity-03.png" alt="Early curiosity" loading="lazy" />
-            </div>
-          </div>
+        <div class="jr" data-journey>
+          <ol class="jr-rail" role="tablist" aria-label="Journey years">
+            <li role="presentation">
+              <button class="jr-stop is-active" role="tab" id="jr-tab-0" aria-controls="jr-slide-0" aria-selected="true" tabindex="0">
+                <span class="jr-mark" aria-hidden="true"></span>
+                <span class="jr-thumb"><img src="./images/about/curiosity/curiosity-03.png" alt="" loading="lazy" /></span>
+                <span class="jr-year">Before 2012</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button class="jr-stop" role="tab" id="jr-tab-1" aria-controls="jr-slide-1" aria-selected="false" tabindex="-1">
+                <span class="jr-mark" aria-hidden="true"></span>
+                <span class="jr-thumb"><img src="./images/about/codetodesign/code-to-design-03.png" alt="" loading="lazy" /></span>
+                <span class="jr-year">2012</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button class="jr-stop" role="tab" id="jr-tab-2" aria-controls="jr-slide-2" aria-selected="false" tabindex="-1">
+                <span class="jr-mark" aria-hidden="true"></span>
+                <span class="jr-thumb"><img src="./images/about/2016-19-designing/designing-01.png" alt="" loading="lazy" /></span>
+                <span class="jr-year">2016</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button class="jr-stop" role="tab" id="jr-tab-3" aria-controls="jr-slide-3" aria-selected="false" tabindex="-1">
+                <span class="jr-mark" aria-hidden="true"></span>
+                <span class="jr-thumb"><img src="./images/about/2019-22-pandemic/pandemic-02.png" alt="" loading="lazy" /></span>
+                <span class="jr-year">2019</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button class="jr-stop" role="tab" id="jr-tab-4" aria-controls="jr-slide-4" aria-selected="false" tabindex="-1">
+                <span class="jr-mark" aria-hidden="true"></span>
+                <span class="jr-thumb"><img src="./images/about/2022-back-to-build/back-to-build-06.png" alt="" loading="lazy" /></span>
+                <span class="jr-year">2022</span>
+              </button>
+            </li>
+          </ol>
 
-          <div class="tl-item">
-            <div class="tl-copy">
-              <div class="tl-era">2012–16 · From Code to Design</div>
-              <h3>Design found me at IIIT Allahabad</h3>
-              <div class="tl-quote">"Design began with people — not tools. What stayed wasn't just the code but the collaboration. Good design is never solo."</div>
-              <p>At IIIT Allahabad I led the design &amp; marketing wing of our tech society and worked on front-end projects. I started noticing design in everything — teamwork, conversations, problem-solving. That's when design found me.</p>
-            </div>
-            <div class="tl-gallery">
-              <img src="./images/about/codetodesign/code-to-design-02.png" alt="Code to design" loading="lazy" />
-              <img src="./images/about/codetodesign/code-to-design-03.png" alt="Code to design" loading="lazy" />
-              <img src="./images/about/codetodesign/code-to-design-04.png" alt="Code to design" loading="lazy" />
-              <img src="./images/about/codetodesign/code-to-design-05.png" alt="Code to design" loading="lazy" />
-              <img src="./images/about/codetodesign/code-to-design-06.png" alt="Code to design" loading="lazy" />
-              <img src="./images/about/codetodesign/code-to-design-07.png" alt="Code to design" loading="lazy" />
-            </div>
+          <div class="jr-stage">
+            <article class="jr-slide is-active" id="jr-slide-0" role="tabpanel" aria-labelledby="jr-tab-0">
+              <figure class="jr-media">
+                <img class="jr-img" src="./images/about/curiosity/curiosity-03.png" alt="Learning to pay attention" loading="eager" />
+              </figure>
+              <div class="jr-cap">
+                <div class="jr-era">Before 2012 · Seeds of Curiosity</div>
+                <h3>Learning to pay attention</h3>
+                <p class="jr-quote">“You really experience things when you take them slow. Even tech, when rare, felt magical.”</p>
+                <p>Life felt slower and simpler. With limited access to tech, I became deeply observant — curious about things I couldn't afford but always tried to understand. That habit of paying attention still shapes how I solve problems.</p>
+                <div class="jr-more" aria-label="More photos from this chapter">
+                  <button class="jr-more-btn is-on" type="button" aria-label="Show photo 1"><img src="./images/about/curiosity/curiosity-03.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 2"><img src="./images/about/curiosity/curiosity-01.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 3"><img src="./images/about/curiosity/curiosity-02.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 4"><img src="./images/about/curiosity/curiosity-04.png" alt="" loading="lazy" /></button>
+                </div>
+              </div>
+            </article>
+            <article class="jr-slide" id="jr-slide-1" role="tabpanel" aria-labelledby="jr-tab-1" aria-hidden="true">
+              <figure class="jr-media">
+                <img class="jr-img" src="./images/about/codetodesign/code-to-design-03.png" alt="Design found me at IIIT Allahabad" loading="lazy" />
+              </figure>
+              <div class="jr-cap">
+                <div class="jr-era">2012 – 16 · From Code to Design</div>
+                <h3>Design found me at IIIT Allahabad</h3>
+                <p class="jr-quote">“Design began with people — not tools. What stayed wasn't just the code but the collaboration. Good design is never solo.”</p>
+                <p>At IIIT Allahabad I led the design &amp; marketing wing of our tech society and worked on front-end projects. I started noticing design in everything — teamwork, conversations, problem-solving. That's when design found me.</p>
+                <div class="jr-more" aria-label="More photos from this chapter">
+                  <button class="jr-more-btn is-on" type="button" aria-label="Show photo 1"><img src="./images/about/codetodesign/code-to-design-03.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 2"><img src="./images/about/codetodesign/code-to-design-02.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 3"><img src="./images/about/codetodesign/code-to-design-04.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 4"><img src="./images/about/codetodesign/code-to-design-05.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 5"><img src="./images/about/codetodesign/code-to-design-06.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 6"><img src="./images/about/codetodesign/code-to-design-07.png" alt="" loading="lazy" /></button>
+                </div>
+              </div>
+            </article>
+            <article class="jr-slide" id="jr-slide-2" role="tabpanel" aria-labelledby="jr-tab-2" aria-hidden="true">
+              <figure class="jr-media">
+                <img class="jr-img" src="./images/about/2016-19-designing/designing-01.png" alt="Designing at scale, mobile-first" loading="lazy" />
+              </figure>
+              <div class="jr-cap">
+                <div class="jr-era">2016 – 19 · India's Mobile Revolution</div>
+                <h3>Designing at scale, mobile-first</h3>
+                <p class="jr-quote">“The challenge wasn't just to build fast, but to make fast feel effortless.”</p>
+                <p>India's startup boom brought urgency. At Times Internet I moved fully into product design — solving for scale, speed, and real-time users — and represented our team at Facebook's product event alongside Amazon, Flipkart, and MMT. Design became data-driven and mobile-first.</p>
+                <div class="jr-more" aria-label="More photos from this chapter">
+                  <button class="jr-more-btn is-on" type="button" aria-label="Show photo 1"><img src="./images/about/2016-19-designing/designing-01.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 2"><img src="./images/about/2016-19-designing/designing-07.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 3"><img src="./images/about/2016-19-designing/designing-02.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 4"><img src="./images/about/2016-19-designing/designing-03.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 5"><img src="./images/about/2016-19-designing/designing-04.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 6"><img src="./images/about/2016-19-designing/designing-05.png" alt="" loading="lazy" /></button>
+                </div>
+              </div>
+            </article>
+            <article class="jr-slide" id="jr-slide-3" role="tabpanel" aria-labelledby="jr-tab-3" aria-hidden="true">
+              <figure class="jr-media">
+                <img class="jr-img" src="./images/about/2019-22-pandemic/pandemic-02.png" alt="The pandemic &amp; an inner shift" loading="lazy" />
+              </figure>
+              <div class="jr-cap">
+                <div class="jr-era">2019 – 22 · Pause, Purpose &amp; Perspective</div>
+                <h3>The pandemic &amp; an inner shift</h3>
+                <p class="jr-quote">“Stillness revealed what speed never could — clarity, discipline, and a different kind of design: within.”</p>
+                <p>Covid slowed the world, and so did I. I stepped away to prepare for the Civil Services and reflect on people, systems, and purpose — while shaping design strategy for a travel-tech startup. I didn't clear the exam, but the clarity stays with me.</p>
+                <div class="jr-more" aria-label="More photos from this chapter">
+                  <button class="jr-more-btn is-on" type="button" aria-label="Show photo 1"><img src="./images/about/2019-22-pandemic/pandemic-02.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 2"><img src="./images/about/2019-22-pandemic/pandemic-01.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 3"><img src="./images/about/2019-22-pandemic/pandemic-03.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 4"><img src="./images/about/2019-22-pandemic/pandemic-04.png" alt="" loading="lazy" /></button>
+                </div>
+              </div>
+            </article>
+            <article class="jr-slide" id="jr-slide-4" role="tabpanel" aria-labelledby="jr-tab-4" aria-hidden="true">
+              <figure class="jr-media">
+                <img class="jr-img" src="./images/about/2022-back-to-build/back-to-build-06.png" alt="Back to build, forward to lead" loading="lazy" />
+              </figure>
+              <div class="jr-cap">
+                <div class="jr-era">2022 – Now · Leading with Intent</div>
+                <h3>Back to build, forward to lead</h3>
+                <p class="jr-quote">“Returning wasn't stepping back — it was showing up with more clarity and purpose. Now I build with both eyes wide open.”</p>
+                <p>Returning felt intentional. I joined Jio, and now lead product design at Delhivery across high-impact logistics and supply-chain verticals. The systems thinking from my Civil Services journey now guides how I lead teams and scale impact.</p>
+                <div class="jr-more" aria-label="More photos from this chapter">
+                  <button class="jr-more-btn is-on" type="button" aria-label="Show photo 1"><img src="./images/about/2022-back-to-build/back-to-build-06.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 2"><img src="./images/about/2022-back-to-build/back-to-build-01.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 3"><img src="./images/about/2022-back-to-build/back-to-build-02.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 4"><img src="./images/about/2022-back-to-build/back-to-build-03.png" alt="" loading="lazy" /></button>
+                    <button class="jr-more-btn" type="button" aria-label="Show photo 5"><img src="./images/about/2022-back-to-build/back-to-build-05.png" alt="" loading="lazy" /></button>
+                </div>
+              </div>
+            </article>
           </div>
+        </div>
 
-          <div class="tl-item">
-            <div class="tl-copy">
-              <div class="tl-era">2016–19 · India's Mobile Revolution</div>
-              <h3>Designing at scale, mobile-first</h3>
-              <div class="tl-quote">"The challenge wasn't just to build fast, but to make fast feel effortless."</div>
-              <p>India's startup boom brought urgency. At Times Internet I moved fully into product design — solving for scale, speed, and real-time users — and represented our team at Facebook's product event alongside Amazon, Flipkart, and MMT. Design became data-driven and mobile-first.</p>
-            </div>
-            <div class="tl-gallery">
-              <img src="./images/about/2016-19-designing/designing-01.png" alt="Designing era" loading="lazy" />
-              <img src="./images/about/2016-19-designing/designing-02.png" alt="Designing era" loading="lazy" />
-              <img src="./images/about/2016-19-designing/designing-03.png" alt="Designing era" loading="lazy" />
-              <img src="./images/about/2016-19-designing/designing-04.png" alt="Designing era" loading="lazy" />
-              <img src="./images/about/2016-19-designing/designing-05.png" alt="Designing era" loading="lazy" />
-              <img src="./images/about/2016-19-designing/designing-06.png" alt="Designing era" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="tl-item">
-            <div class="tl-copy">
-              <div class="tl-era">2019–22 · Pause, Purpose &amp; Perspective</div>
-              <h3>The pandemic &amp; an inner shift</h3>
-              <div class="tl-quote">"Stillness revealed what speed never could — clarity, discipline, and a different kind of design: within."</div>
-              <p>Covid slowed the world, and so did I. I stepped away to prepare for the Civil Services and reflect on people, systems, and purpose — while shaping design strategy for a travel-tech startup. I didn't clear the exam, but the clarity stays with me.</p>
-            </div>
-            <div class="tl-gallery g2">
-              <img src="./images/about/2019-22-pandemic/pandemic-01.png" alt="Pandemic era" loading="lazy" />
-              <img src="./images/about/2019-22-pandemic/pandemic-02.png" alt="Pandemic era" loading="lazy" />
-              <img src="./images/about/2019-22-pandemic/pandemic-03.png" alt="Pandemic era" loading="lazy" />
-              <img src="./images/about/2019-22-pandemic/pandemic-04.png" alt="Pandemic era" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="tl-item">
-            <div class="tl-copy">
-              <div class="tl-era">2022–Now · Leading with Intent</div>
-              <h3>Back to build, forward to lead</h3>
-              <div class="tl-quote">"Returning wasn't stepping back — it was showing up with more clarity and purpose. Now I build with both eyes wide open."</div>
-              <p>Returning felt intentional. I joined Jio, and now lead product design at Delhivery across high-impact logistics and supply-chain verticals. The systems thinking from my Civil Services journey now guides how I lead teams and scale impact.</p>
-            </div>
-            <div class="tl-gallery">
-              <img src="./images/about/2022-back-to-build/back-to-build-01.png" alt="Leading with intent" loading="lazy" />
-              <img src="./images/about/2022-back-to-build/back-to-build-02.png" alt="Leading with intent" loading="lazy" />
-              <img src="./images/about/2022-back-to-build/back-to-build-03.png" alt="Leading with intent" loading="lazy" />
-              <img src="./images/about/2022-back-to-build/back-to-build-04.png" alt="Leading with intent" loading="lazy" />
-              <img src="./images/about/2022-back-to-build/back-to-build-05.png" alt="Leading with intent" loading="lazy" />
-              <img src="./images/about/2022-back-to-build/back-to-build-06.png" alt="Leading with intent" loading="lazy" />
-            </div>
-          </div>
+        <div class="jr-count" aria-live="polite">
+          <button class="jr-nav jr-prev" type="button" aria-label="Previous chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span><b class="jr-n">1</b> / 5</span>
+          <button class="jr-nav jr-next" type="button" aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
         </div>
       </div>
     </section>
@@ -313,7 +376,7 @@
     <script>
       (function () {
         var sel =
-          ".block .sec-head, .block .sec-title, .block .lead, .tl-item, .about-stats .s, .beyond, .hero-grid, .award-row .laurel";
+          ".block .sec-head, .block .sec-title, .block .lead, .jr-intro, .jr, .about-stats .s, .beyond, .hero-grid, .award-row .laurel";
         // extra: fade the timeline galleries + beyond galleries in too
         var targets = Array.prototype.slice.call(document.querySelectorAll(sel));
         if (!targets.length) return;
@@ -331,5 +394,6 @@
       })();
     </script>
     <script src="./js/case-study-lightbox.js" defer></script>
+    <script src="./js/about-journey.js?v=1" defer></script>
   </body>
 </html>
